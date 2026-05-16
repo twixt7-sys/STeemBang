@@ -50,3 +50,19 @@ Open http://localhost:5173 (Vite proxies `/api` to port 8000).
   .venv\Scripts\python.exe -m pytest tests -v
 
 From frontend: npm run test:api
+
+5) Testing documentation (docs/testing/)
+----------------------------------------
+Mirrors the course testing layout under system_reference/docs/:
+
+  docs/testing/document-data/   — JSON sources for Docs 1,2,5,6,7,8,9
+  docs/testing/documents/       — generated .docx / .xlsx (Group4_STeemBang_*)
+  docs/testing/results-data/    — execution results and evidence
+  docs/testing/requirements-data/
+  docs/resources/               — course PDF/DOCX templates
+
+Sync pytest + manual results into JSON, then regenerate Office files:
+
+  steambang_backend\.venv\Scripts\python.exe docs\testing\scripts\sync_results_to_document_data.py
+  steambang_backend\.venv\Scripts\pip.exe install python-docx openpyxl
+  steambang_backend\.venv\Scripts\python.exe docs\testing\document-data\generate_documents.py
